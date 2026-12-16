@@ -2,8 +2,9 @@
 set -euo pipefail
 
 REPO="nickdchristian/sig-verify-container"
-TAG="${1:?Usage: $0 <image-tag> (e.g. v0.1.0)}"
-IMAGE="ghcr.io/${REPO}:${TAG}"
+VERSION="${1:?Usage: $0 <image-version> (e.g. 0.1.0)}"
+VERSION="${VERSION#v}"
+IMAGE="ghcr.io/${REPO}:${VERSION}"
 
 echo "==> 1. Verifying GitHub SLSA Build Provenance for ${IMAGE}..."
 gh attestation verify "oci://${IMAGE}" \
