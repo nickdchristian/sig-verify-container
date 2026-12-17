@@ -99,13 +99,13 @@ jobs:
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
 
-      - name: Generate SPDX SBOM
+      - name: Generate SPDX SBOM with Trivy
         if: steps.ver.outputs.changed == 'true'
-        uses: anchore/sbom-action@dfcb83b985a26aa8cf1bdc465b92731239ec6b9e # v0.24.4
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
+          image-ref: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
           format: spdx-json
-          output-file: sbom.spdx.json
+          output: sbom.spdx.json
 
       - name: Attest SBOM (Sigstore + GHCR)
         if: steps.ver.outputs.changed == 'true'
